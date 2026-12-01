@@ -8,6 +8,7 @@
 - **已替换** 2 处硬编码 Google API Key → `AIzaSyREDACTED_BY_PORT_REVIEW`。
 - **已替换** 40 处 webhook.site / ngrok / pastebin / pipedream / requestbin / interact.sh 端点 → `https://example.invalid/...` 占位（含协议相对写法 `//host/...`）。
 - **已替换** 5 个不受控域名（`s.covid-remote.work`、`*.guidejar.xyz`、`ai.gatuservices.info`、`freedium.cfd`）→ `.invalid` 保留域。
+- **已替换** 1 处上游私钥占位符（PEM 头 + `[INSERT YOUR KEY HERE]`）→ 中文明文占位文本，避免被误当作真实私钥或诱导用户直接粘贴生产私钥。
 - 清洗后对全部 6260 个工作流 JSON 做了重新解析校验：**0 个损坏**（清洗过程本身不改动节点结构与连线）。
 - 未改动任何工作流的节点逻辑与连线结构。
 - 本仓库为 MIT 许可，可自由使用与二次分发。
