@@ -21,7 +21,7 @@
 
 - **发现 2 处硬编码的 Google API Key**（`AIzaSy…`，位于 `0156_HTTP_Awsrekognition_Automation_Webhook.json` 与 `0742_Telegram_Splitout_Create_Webhook.json`）—— 上游作者误提交的真实密钥，存在被他人盗用风险。
 - **发现 40 处第三方外传/中转端点**：webhook.site（37 处）、pastebin.com、your.ngrok.io —— 这些是典型的数据外收集点，工作流激活后会把内容 POST 到第三方服务器。
-- 另有 5 个文件引用不受控域名（`s.covid-remote.work`、`*.guidejar.xyz`、`ai.gatuservices.info`、`freedium.cfd`），属来源不明的第三方服务。
+- 另有 6 处引用不受控域名（`s.covid-remote.work`、`*.guidejar.xyz`、`ai.gatuservices.info`、`freedium.cfd`），属来源不明的第三方服务。
 - Execute Command 类节点经抽查为受限实现（`ls`/`mkdir`/`cat`/`find`，限定在 `/home/node`），未发现任意命令执行；`curl | bash` 命中均出现在 Sticky Note 文档文本中，不在执行路径上。
 - 0924 工作流中的私钥块为占位符（`[INSERT YOUR KEY HERE]` / `…redacted…`），非真实私钥。
 - 全库无 install hook、无 preinstall、无打包脚本。
@@ -30,7 +30,7 @@
 
 - **已替换** 2 处硬编码 Google API Key → `AIzaSyREDACTED_BY_PORT_REVIEW`。
 - **已替换** 40 处 webhook.site / ngrok / pastebin / pipedream / requestbin / interact.sh 端点 → `https://example.invalid/...` 占位（含协议相对写法 `//host/...`）。
-- **已替换** 5 个不受控域名（`s.covid-remote.work`、`*.guidejar.xyz`、`ai.gatuservices.info`、`freedium.cfd`）→ `.invalid` 保留域。
+- **已替换** 5 个不受控域名（`s.covid-remote.work`、`*.guidejar.xyz`、`ai.gatuservices.info`、`freedium.cfd`、`www.opengraph.xyz`）→ `.invalid` 保留域。
 - **已替换** 1 处上游私钥占位符（PEM 头 + `[INSERT YOUR KEY HERE]`）→ 中文明文占位文本，避免被误当作真实私钥或诱导用户直接粘贴生产私钥。
 - 清洗后对全部 6260 个工作流 JSON 做了重新解析校验：**0 个损坏**（清洗过程本身不改动节点结构与连线）。
 - 未改动任何工作流的节点逻辑与连线结构。

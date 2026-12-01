@@ -176,7 +176,7 @@
         9923.397766717584
       ],
       "parameters": {
-        "url": "=https://www.opengraph.xyz/api/metadata/{{ $('API Auth').item.json.LongURL.urlEncode()}}",
+        "url": "=https://www.opengraph.invalid/api/metadata/{{ $('API Auth').item.json.LongURL.urlEncode()}}",
         "options": {
           "redirect": {
             "redirect": {}
@@ -210,7 +210,7 @@
             },
             {
               "name": "Referer",
-              "value": "=https://www.opengraph.xyz/url/{{ $('API Auth').item.json.LongURL.urlEncode()}}"
+              "value": "=https://www.opengraph.invalid/url/{{ $('API Auth').item.json.LongURL.urlEncode()}}"
             },
             {
               "name": "DNT",
